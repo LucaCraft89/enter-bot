@@ -112,11 +112,38 @@ pio run -e esp32s3 -t upload
 
 Then unplug it from your computer, plug it into the server, and you are done.
 
-The first boot brings up a WiFi access point called **`enter-bot`**
-(password `enterbot123`). Join it, open <http://192.168.4.1>, log in as
-`admin` / `enterbot123`, and fill in your WiFi and the address of the machine
-you are babysitting. **Change both passwords while you are there** — this device
-can type into your server's console.
+The first boot brings up its own WiFi access point. Join it, open the web UI,
+and fill in your WiFi and the address of the machine you are babysitting.
+
+### Default credentials
+
+| | Value |
+|---|---|
+| Access point SSID | **`enter-bot`** |
+| Access point password | **`enterbot123`** |
+| Web UI address | **<http://192.168.4.1>** (on the AP) |
+| Web UI username | **`admin`** |
+| Web UI password | **`enterbot123`** |
+
+The AP password and the UI password are two separate settings that happen to
+share a default. Both are editable from the *Network* section of the web UI.
+
+> **Change both before you deploy this.** They are printed in this README, which
+> means they are public. This device can type into your server's console and
+> accept new firmware over the air.
+
+Once WiFi is configured, the same UI is also reachable on your LAN — at the IP
+your router hands out, or usually at `enter-bot.local`. The access point stays
+on regardless, so you can always get back in.
+
+**If those passwords do not work**, someone has saved different ones from the
+UI: the values above are only compiled-in defaults, and anything saved to the
+board's NVS flash wins over them. Wipe it back to defaults with:
+
+```bash
+pio run -t erase
+pio run -e esp32s3 -t upload
+```
 
 That is genuinely all that is required. The rest of this file is for people who
 want to bake settings in, flash over the air, or understand what went wrong.
@@ -168,7 +195,7 @@ Reachable two ways, always:
 
 - **On your LAN**, at whatever IP your router hands the bot (shown in the UI, and
   usually at `enter-bot.local`)
-- **On its own access point**, SSID `enter-bot`, at `192.168.4.1`
+- **On its own access point**, SSID `enter-bot` / `enterbot123`, at `192.168.4.1`
 
 The access point stays on permanently, even when WiFi is connected. It is there so
 that a wrong password or a changed network can never lock you out of a device
@@ -314,8 +341,8 @@ not be able to lock you out of its own configuration.
 This device types into your server's console and accepts firmware over the air.
 Treat it as trusted hardware on a trusted network.
 
-- **Change `UI_PASSWORD` and `AP_PASSWORD` before deploying.** The defaults are
-  published in this README.
+- **Change `UI_PASSWORD` and `AP_PASSWORD` before deploying.** Both default to
+  `enterbot123`, which is published in this README and therefore public.
 - The web UI is plain HTTP with basic auth. Fine on a home LAN; do not expose it to
   the internet, and do not port-forward to it.
 - Saved passwords are rendered back into the settings form, so anyone who can reach
