@@ -1,0 +1,19 @@
+# PlatformIO build output and metadata
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+.clang_complete
+.gcc-flags.json
+compile_commands.json
+
+# Real credentials and machine-specific ports. Templates are committed as
+# src/secrets.h.example and platformio_local.ini.example.
+src/secrets.h
+*_local.ini
+!*_local.ini.example
+
+# Editors / OS
+*.swp
+*~
+.DS_Store

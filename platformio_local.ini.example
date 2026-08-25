@@ -1,0 +1,17 @@
+; Copy to `platformio_local.ini` (gitignored) and edit.
+;
+; Pin the serial port by its stable /dev/serial/by-id/ path rather than
+; /dev/ttyACM0. ACM numbering shifts every time you replug, and if you have
+; more than one ESP board attached, "upload" can silently overwrite the wrong
+; one. List yours with:
+;
+;     ls -l /dev/serial/by-id/
+;
+; On macOS use /dev/cu.usbmodem*, on Windows a COM port.
+
+[common]
+upload_port  = /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_XX:XX:XX:XX:XX:XX-if00
+monitor_port = /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_XX:XX:XX:XX:XX:XX-if00
+
+[env:esp32s3_ota]
+upload_flags = --auth=your-ui-password
